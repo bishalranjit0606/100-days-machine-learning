@@ -1,0 +1,519 @@
+      <div class="chapter-divider reveal" id="chapter-day-74" data-chapter="day-74">
+        <span class="chapter-divider__pill">Day 74</span>
+        <h2 class="chapter-divider__title">LLM Evals Methods</h2>
+        <p class="chapter-divider__note">An eval method is the procedure that takes an output and produces a judgement. Three types. Programmatic. Human. LLM as a judge.</p>
+      </div>
+
+      <article class="lesson-card reveal" id="section-998" data-section="998" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">998</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-ordered" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What We Will Learn</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>As of now we have learned about LLM evals. Today we learn the methods. We need to know which method will work. Previously we learned the evals pipeline with Pathao Food. Now we learn all three types, one example of each. The steps below are that plan.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Today</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="binary" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Programmatic</span>
+                  <span class="workflow__step-desc">Recall at k on a RAG retriever. Gold doc ids. Top 5.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="users" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Human</span>
+                  <span class="workflow__step-desc">Graders, red teaming, AB testing, HITL. Reliable. Costly. Slow.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="bot" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">LLM as a judge</span>
+                  <span class="workflow__step-desc">Loksewa subjective answers. Rubric. MAE close to 0.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="git-compare" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Reference</span>
+                  <span class="workflow__step-desc">Reference based vs reference free.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-999" data-section="999" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">999</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="scale" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What an Eval Method Is</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>An eval method is a mechanism we use to decide whether an LLM output is good or not. It is the actual procedure that takes an output and produces a judgement. The pipeline says what we test. The method says how we judge that output.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1000" data-section="1000" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1000</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="layers" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Three Types of Methods</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>When we make an eval method there are three types. Programmatic, also called deterministic. Human. Model graded, also called LLM as a judge. If we want something in the middle of programmatic and human, we use LLM as a judge. The cards below are those three.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="binary" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Programmatic</p>
+                <p class="concept-card__desc">Code compares the output to a gold label. Same input, same score.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="users" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Human</p>
+                <p class="concept-card__desc">A person reads the output and grades it.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="bot" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">LLM as a judge</p>
+                <p class="concept-card__desc">Another model grades the output, like a human expert would.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1001" data-section="1001" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1001</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="search" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Programmatic Retriever Evals</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Example. We made a RAG chatbot. We also make an evals pipeline for the retriever. The retriever job is to retrieve the documentation. The task is, is the retriever correctly working. The target is the retriever. This is component level programmatic LLM evals. The cards below are that setup.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="target" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Task and target</p>
+                <p class="concept-card__desc">Task: the retriever works correctly. Target: the retriever.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="file-search" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Job</p>
+                <p class="concept-card__desc">Retrieve the right docs for the query.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1002" data-section="1002" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1002</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="function-square" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Recall at k</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Define a success criteria. Here it is recall at k. That helps us judge the retriever. The formula is the number of relevant items retrieved in the top k, divided by the total number of relevant items. In this example k is 5. The picture below is that formula.</p>
+            <figure class="lesson-figure tts-skip" aria-hidden="true">
+              <svg viewBox="0 0 420 88" role="img">
+                <rect x="16" y="12" width="388" height="64" rx="10" fill="#f5f3ff" stroke="#5b21b6" stroke-width="1.5"></rect>
+                <text x="210" y="40" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="16" fill="#0f172a">recall at k</text>
+                <text x="210" y="62" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="15" fill="#0f172a">= relevant in top k / total relevant</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1003" data-section="1003" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1003</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="table-2" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Gold Doc Dataset</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Next we need to make a dataset. We keep 50 to 100 rows. Each row has a question. A human searches which chunk has the answer for that question, and gives the gold doc id. That gold id is the doc that should come back. The table below is that shape, with the two queries we will score next.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Question</th>
+                    <th scope="col">Gold doc id</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>q1</td>
+                    <td>101</td>
+                  </tr>
+                  <tr>
+                    <td>q2</td>
+                    <td>101 and 103</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1004" data-section="1004" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1004</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-ordered" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Score Each Query</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>We take all these questions and send them to the retriever. Top k is 5. For q1 the retriever gives 5 docs. Then for the second question, and so on. We find recall for each row, one by one. For q1 the gold id was 101, because this doc has the right answer. The retriever gave 101, 202, 108, 305, 410. Since 101 is found, recall is 1.0. For q2 the gold ids were 101 and 103. The retriever gave 101, 202, 108, 305, 410. Recall at 5 is 1 over 2, that is 0.5. The table below is those two rows.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Query</th>
+                    <th scope="col">Gold</th>
+                    <th scope="col">Top 5 from the retriever</th>
+                    <th scope="col">Recall at 5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>q1</td>
+                    <td>101</td>
+                    <td>101, 202, 108, 305, 410</td>
+                    <td>1.0</td>
+                  </tr>
+                  <tr>
+                    <td>q2</td>
+                    <td>101, 103</td>
+                    <td>101, 202, 108, 305, 410</td>
+                    <td>0.5</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1005" data-section="1005" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1005</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="sigma" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Average Recall at k</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>We do this for every question. Then we average. Recall at k equals 1.0 plus 0.5 plus the rest, divided by 6. That 6 is the number of questions in this teaching set. We only showed q1 and q2. The other four rows follow the same math. We do not invent those four scores here. The picture below is that average.</p>
+            <figure class="lesson-figure tts-skip" aria-hidden="true">
+              <svg viewBox="0 0 420 88" role="img">
+                <rect x="16" y="12" width="388" height="64" rx="10" fill="#f5f3ff" stroke="#5b21b6" stroke-width="1.5"></rect>
+                <text x="210" y="40" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="15" fill="#0f172a">recall at k</text>
+                <text x="210" y="62" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="14" fill="#0f172a">= (1.0 + 0.5 + ... ) / 6</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1006" data-section="1006" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1006</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="wrench" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Research the Bad Rows and Improve</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Now we deeply research which rows had very bad recall. Then we improve the retriever. We can use a better embedding model. Or query expansion, we do not send the user query as is, we use an LLM to expand the query. Or we increase top k. Or we add reranking. Then we run the same dataset again. The cards below are those improvements.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="box" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Better embedding</p>
+                <p class="concept-card__desc">A stronger embedding model can fetch closer docs.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="expand" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Query expansion</p>
+                <p class="concept-card__desc">An LLM expands the user query before retrieval.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="list-plus" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Increase top k</p>
+                <p class="concept-card__desc">Ask for more than 5 docs.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="arrow-up-down" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Reranking</p>
+                <p class="concept-card__desc">Reorder the fetched docs so the gold one sits higher.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1007" data-section="1007" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1007</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="users" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Human Graded</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Human graded means a person scores the chatbot. The table has question, chatbot answer, grader A, grader B, grader C. Grader means the actual human who is grading the answer. There can be many graders. Grader A looks at the question and the answer given by the chatbot, and grades it. This is the simplest human method. The table below is that shape.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Question</th>
+                    <th scope="col">Chatbot answer</th>
+                    <th scope="col">Grader A</th>
+                    <th scope="col">Grader B</th>
+                    <th scope="col">Grader C</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>The user question.</td>
+                    <td>The reply from the chatbot.</td>
+                    <td>A human score.</td>
+                    <td>A human score.</td>
+                    <td>A human score.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1008" data-section="1008" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1008</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="user-check" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Other Human Methods</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>In LLM evals a human can do many evaluation methods. Direct grading is the most basic. A person reads the output and scores it. Human as a grader. There is also red teaming, to check the output of the LLM. Also AB testing. A real user grader in production, from their behaviour. That production user grader is the best one for production. HITL, human in the loop, places a human inside the production flow as a checkpoint. The human reviews, approves, or rejects live output before it reaches the user, for some complicated cases. The cards below are those methods.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="pen-line" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Direct grading</p>
+                <p class="concept-card__desc">A person reads the output and scores it. The most basic role.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="swords" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Red teaming</p>
+                <p class="concept-card__desc">A human tries to break the LLM and checks the output.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="columns-2" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">AB testing</p>
+                <p class="concept-card__desc">Real users in production. Their behaviour grades the app. Best for production.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="git-pull-request" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">HITL</p>
+                <p class="concept-card__desc">A checkpoint in the live flow. Review, approve, or reject before the user sees it.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1009" data-section="1009" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1009</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="scale" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Reliable, Costly, Slow</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>The biggest advantage of the human grader is that human judgement is reliable. It is much more reliable than any other machine. The biggest disadvantage is cost, and it is slow. So if we want the middle of programmatic and human graded, we use model graded, LLM as a judge. The table below is that trade.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Advantage</th>
+                    <th scope="col">Disadvantage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Human judgement is reliable. More reliable than any machine.</td>
+                    <td>Cost. Slow.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1010" data-section="1010" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1010</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="landmark" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">LLM as a Judge for Loksewa</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Let us suppose we have a Loksewa exam of the Nepal government. There is a website for Loksewa prep. Over time we realise we can do automated tests. For MCQ questions it is easy. The actual answer is not easy for the subjective exam. If 10k students give the exam, we have to evaluate 10k answers and give the result. We need paper human checkers. So we made an LLM based evals system to check if the answer is correct or not. The target is that system. The steps below start that flow.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">The flow</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="target" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Task and target</span>
+                  <span class="workflow__step-desc">The target is the grading system.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="badge-check" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Success criteria</span>
+                  <span class="workflow__step-desc">Evaluate like a human expert will do.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="list-checks" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Rubric</span>
+                  <span class="workflow__step-desc">An expert names the dimensions. Five contents make a correct answer.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="database" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Dataset then LLM</span>
+                  <span class="workflow__step-desc">Gold human marks. The LLM grades. We want those two close.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1011" data-section="1011" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1011</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="clipboard-list" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Rubric and Dataset</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Define a rubric. Take an expert and say the expected dimensions. If the answer has these 5 contents, then the answer is correct. Then make a dataset. Answer id. Question id. Exact human answer. Dimension covered per evaluator. Human mark, for example 13 out of 15. The eval method is LLM. The LLM gives a mark. We sit human mark next to LLM mark. Our goal is that the LLM mark should be close to the human mark. The table below is ten such pairs.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Answer</th>
+                    <th scope="col">Question</th>
+                    <th scope="col">Human mark</th>
+                    <th scope="col">LLM mark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>a1</td><td>q1</td><td>13</td><td>12</td></tr>
+                  <tr><td>a2</td><td>q2</td><td>10</td><td>11</td></tr>
+                  <tr><td>a3</td><td>q3</td><td>15</td><td>14</td></tr>
+                  <tr><td>a4</td><td>q4</td><td>12</td><td>13</td></tr>
+                  <tr><td>a5</td><td>q5</td><td>14</td><td>15</td></tr>
+                  <tr><td>a6</td><td>q6</td><td>11</td><td>12</td></tr>
+                  <tr><td>a7</td><td>q7</td><td>13</td><td>14</td></tr>
+                  <tr><td>a8</td><td>q8</td><td>10</td><td>11</td></tr>
+                  <tr><td>a9</td><td>q9</td><td>15</td><td>16</td></tr>
+                  <tr><td>a10</td><td>q10</td><td>12</td><td>13</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1012" data-section="1012" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1012</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="calculator" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Mean Absolute Error</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>What we do is find the MAE, mean absolute error. For each row we take the absolute gap between human mark and LLM mark. Then we divide by 10. Each of these ten pairs is off by 1. The sum of the gaps is 10. MAE is 1.0. Our goal is to make MAE close to 0. That means our LLM is the same as the human. We can get closer by changing the LLM, or the system prompt, or the rubric. The picture below is the formula. The block below is the same ten pairs in Python.</p>
+            <figure class="lesson-figure tts-skip" aria-hidden="true">
+              <svg viewBox="0 0 420 88" role="img">
+                <rect x="16" y="12" width="388" height="64" rx="10" fill="#f5f3ff" stroke="#5b21b6" stroke-width="1.5"></rect>
+                <text x="210" y="40" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="15" fill="#0f172a">MAE</text>
+                <text x="210" y="62" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="13" fill="#0f172a">= ( |13 minus 12| + ... + |12 minus 13| ) / 10</text>
+              </svg>
+            </figure>
+            <div class="code-io">
+              <p class="code-io__label code-io__label--input">MAE check</p>
+              <pre class="code-input"><code>pairs = [
+    (13, 12), (10, 11), (15, 14), (12, 13), (14, 15),
+    (11, 12), (13, 14), (10, 11), (15, 16), (12, 13),
+]
+mae = sum(abs(h - m) for h, m in pairs) / len(pairs)
+print(mae)</code></pre>
+              <p class="code-io__label code-io__label--output">What you get</p>
+              <pre class="code-output"><code>1.0</code></pre>
+              <p class="code-io__note">Ten gaps of 1. Mean absolute error is 1.0. Goal is close to 0.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1013" data-section="1013" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1013</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="git-compare" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Reference Based vs Reference Free</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Reference based evals means we have an exact human answer. We use it to compare with the LLM answer. Programmatic evals, and this LLM as a judge setup, are reference based. Gold doc ids. Human marks like 13 out of 15. Reference free evals means we do not have an exact human answer. Human graded is the example. Here we only judge based on the human reading the output. The table below is that split.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Reference based</th>
+                    <th scope="col">Reference free</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>We have an exact human answer. We compare the system to it.</td>
+                    <td>We do not have an exact human answer sitting next to the output.</td>
+                  </tr>
+                  <tr>
+                    <td>Programmatic recall at k. LLM as a judge with human marks.</td>
+                    <td>Human graded. The human is the judge of the output.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1014" data-section="1014" data-chapter="day-74">
+        <span class="lesson-card__marker" aria-hidden="true">1014</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-checks" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Day 74 takeaways</h2>
+          </header>
+          <div class="lesson-card__body">
+            <aside class="summary-callout">
+              <h3>Day 74 takeaways</h3>
+              <ul>
+                <li>An eval method is the procedure that takes an output and produces a judgement. Three types. Programmatic. Human. LLM as a judge.</li>
+                <li>Programmatic retriever evals use recall at k. Relevant in top k, over total relevant. q1 gold 101 is in the top 5, so 1.0. q2 gold 101 and 103, only 101 comes back, so 0.5. Average across the set, here 6 questions. Then improve with a better embedding, query expansion, a larger top k, or reranking.</li>
+                <li>Human graded is the simplest human method. Direct grading, red teaming, AB testing, and HITL. Human judgement is reliable. It is also costly and slow.</li>
+                <li>LLM as a judge sits in the middle. For Loksewa subjective answers we use a rubric, then compare LLM marks to human marks. MAE on the ten pairs is 1.0. Goal is close to 0, by changing the LLM, the system prompt, or the rubric.</li>
+                <li>Reference based needs an exact human answer, like gold docs or human marks. Reference free does not. Human graded is reference free.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </article>
