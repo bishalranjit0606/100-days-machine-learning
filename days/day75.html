@@ -1,0 +1,521 @@
+      <div class="chapter-divider reveal" id="chapter-day-75" data-chapter="day-75">
+        <span class="chapter-divider__pill">Day 75</span>
+        <h2 class="chapter-divider__title">Offline Evals vs Online Evals</h2>
+        <p class="chapter-divider__note">Offline evals run before deploy on a golden set. Online evals watch live prod without an answer key. They work together.</p>
+      </div>
+
+      <article class="lesson-card reveal" id="section-1015" data-section="1015" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1015</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-ordered" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What We Will Learn</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Recap. We learned why we need LLM evals. Model evals and application evals. How we do the pipeline. Why we need multiple evals pipelines. Failure points at component, workflow, and application. Risk categories of quality, safety, and operations. Evals methods of programmatic, human graded, and LLM as a judge. Today we learn offline evals vs online evals. The steps below are that plan.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Today</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="package-check" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Offline</span>
+                  <span class="workflow__step-desc">Before deploy. Golden set. Gate at 95 percent. Known regression.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="radio" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">What it misses</span>
+                  <span class="workflow__step-desc">Unanticipated prompts. 10k users at once. Drift.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="activity" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Online</span>
+                  <span class="workflow__step-desc">After deploy. No golden key. Logging, dashboard, alert.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="dices" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Sample then judge</span>
+                  <span class="workflow__step-desc">Not 50k convos. Random 1000. Then LLM as a judge.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1016" data-section="1016" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1016</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="package-check" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What Offline Evals Are</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>If any evals pipeline we run before the deployment, that is called offline evals. This is done after the software is made, and before deploying. For offline evals we need a golden dataset. We have an answer key. The cards below are that window.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="wrench" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">After the software is made</p>
+                <p class="concept-card__desc">The app exists. We can send a fixed set of questions.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="rocket" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Before deploy</p>
+                <p class="concept-card__desc">We score it before real users see the new version.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1017" data-section="1017" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1017</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="shield-alert" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Do Not Deploy Untested</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>The main purpose of offline evals is this. Deploying before testing is very bad. It is risky. We can use CI CD. If the eval score is more than 95 percent, then only deploy. Else do not deploy it. The steps below are that gate.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">CI CD gate</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="play" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Run offline evals</span>
+                  <span class="workflow__step-desc">Score the new build on the golden set.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="badge-check" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">95 percent</span>
+                  <span class="workflow__step-desc">If the score is more than 95 percent, deploy.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="ban" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Else stop</span>
+                  <span class="workflow__step-desc">Do not deploy. Keep or go back to the old version.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1018" data-section="1018" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1018</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-checks" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Three Offline Tests</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Offline evals cover three tests. Pre release testing. If the new build is not good, do not deploy. Go back to the old version. Version testing. Check if Claude, or OpenAI, or Gemini, which one is performing better than the others. Regression testing. The version is already live, and the chatbot is already live. Whenever we improve the software, we improve one thing, but another thing gets an issue. So we need to test all the things. The cards below are those three.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="flag" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Pre release</p>
+                <p class="concept-card__desc">Test before users see it. If it fails, keep the old version.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="git-compare" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Version testing</p>
+                <p class="concept-card__desc">Which model is better. Claude, OpenAI, Gemini, and others.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="undo-2" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Regression testing</p>
+                <p class="concept-card__desc">We fix one thing. Another thing breaks. Test the whole set again.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1019" data-section="1019" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1019</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="cloud-off" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What Offline Misses</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>There are three major problems in production. Offline evals cannot solve them. We only test on 300 or 400 questions. People can work on that data, but there is more variety. A real user can mix half English and half Nepali. There can be a systemic failure, like 10k people at the same time. We cannot do that in local testing, because we do not have real users. The third is drift, next. The cards below are the first two gaps, plus why we lack real users.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="message-square-warning" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Unanticipated inputs</p>
+                <p class="concept-card__desc">300 or 400 test questions. Real users ask anything. Half English, half Nepali.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="users" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Systemic failure</p>
+                <p class="concept-card__desc">10k people at the same time. Local testing has no real crowd.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="key-round" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Golden set limit</p>
+                <p class="concept-card__desc">Offline needs a golden dataset. In prod, we do not know the next question.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1020" data-section="1020" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1020</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="trending-down" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Drift</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Drift is very important. Offline evals slowly become bad. Over the year the docs get changed. Like the price gets changed. But the test cases remain the same, the old ones. We still pass offline evals. In prod the chatbot becomes bad. The table below is that miss.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Offline golden set</th>
+                    <th scope="col">Live prod</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Old questions. Old answers. Old prices.</td>
+                    <td>Docs changed. Price changed. Users ask about the new facts.</td>
+                  </tr>
+                  <tr>
+                    <td>The old tests still pass.</td>
+                    <td>The chatbot is now wrong in production.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1021" data-section="1021" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1021</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="radio" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What Online Evals Are</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Offline evals are important. Prod evals are also important. We solve that with online evals. Online evals run even in live prod, after our software is deployed. They work without a golden dataset. They work without an answer key. Production risk cannot be solved with offline evals alone. The cards below are that split.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="server" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">After deploy</p>
+                <p class="concept-card__desc">The software is live. Real users are already talking.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="unlock" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">No golden key</p>
+                <p class="concept-card__desc">No answer key. We still watch if the app is acting normal.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1022" data-section="1022" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1022</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="columns-2" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Offline vs Online</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Here is the difference. Offline is before deployment. Data is fixed. A pre collected dataset. It has an answer key. Inputs are seen, only what you anticipated. It catches known regression. It is best for gating, version comparison, and CI. It is fast, cheap, and repeatable. Online is after deployment. Data is not fixed. No answer key. Inputs are unseen, what you did not anticipate. Unknown regression is not caught by the old golden set. It is slow, expensive, and not repeatable. The table below is that pair.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Offline evals</th>
+                    <th scope="col">Online evals</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>When</td>
+                    <td>Before deployment.</td>
+                    <td>After deployment.</td>
+                  </tr>
+                  <tr>
+                    <td>Data</td>
+                    <td>Fixed. Pre collected dataset.</td>
+                    <td>Not fixed. Live traffic.</td>
+                  </tr>
+                  <tr>
+                    <td>Answer key</td>
+                    <td>Has an answer key.</td>
+                    <td>No answer key.</td>
+                  </tr>
+                  <tr>
+                    <td>Inputs</td>
+                    <td>Seen. Only what you anticipated.</td>
+                    <td>Unseen. What you did not anticipate.</td>
+                  </tr>
+                  <tr>
+                    <td>What it catches</td>
+                    <td>Known regression.</td>
+                    <td>Unknown regression in live prod.</td>
+                  </tr>
+                  <tr>
+                    <td>Best for</td>
+                    <td>Gating. Version comparison. CI.</td>
+                    <td>Live prod. Drift. Real users.</td>
+                  </tr>
+                  <tr>
+                    <td>Cost and speed</td>
+                    <td>Fast. Cheap. Repeatable.</td>
+                    <td>Slow. Expensive. Not repeatable.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1023" data-section="1023" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1023</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="handshake" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">They Work Together</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>These two are not rivals. These two work with each other. Offline evals will tell you if the application is correctly working. It checks correctness. Online evals will tell you if the application is working currently, normal, in production. Online evals do not guarantee correctness. The main aim is to show if the application is working correctly right now in prod. The cards below are that pair.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="check-circle" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Offline</p>
+                <p class="concept-card__desc">Correctness. Does this build pass the golden set?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="heart-pulse" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Online</p>
+                <p class="concept-card__desc">Is prod acting normal right now? It does not guarantee correctness.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1024" data-section="1024" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1024</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="line-chart" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">A Week of Odd Scores</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>What we can do in online evals is like this. Suppose we are scoring papers. We get 300, then 400, then 900. We keep that on a weekly basis. Then suddenly one week every student is getting a high score. So we find that something is not normal. The table below is those weekly scores we have. The spike week has no extra number in the notes, only that every student scored high.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Week</th>
+                    <th scope="col">Score we logged</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Week 1</td>
+                    <td>300</td>
+                  </tr>
+                  <tr>
+                    <td>Week 2</td>
+                    <td>400</td>
+                  </tr>
+                  <tr>
+                    <td>Week 3</td>
+                    <td>900</td>
+                  </tr>
+                  <tr>
+                    <td>A later week</td>
+                    <td>Every student got a high score. Something is not normal.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1025" data-section="1025" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1025</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="scroll-text" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Logging</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Most important is logging. We capture a structured, replayable record of every conversation. Conversation id. Turn id. User. Session id. Timestamp. Input. Retrieved context. Output. Operational telemetry. The online evals pipeline starts as logging, then LangSmith. Logging should be non blocking, which means it should not increase the latency. It should be durable and queryable. PII handling. PII should not be stored. Like in LangSmith, those data should be blurred or removed. The table below is what we log. The cards below are those logging rules.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">What we log</th>
+                    <th scope="col">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Conversation id, turn id, session id, user, timestamp</td>
+                    <td>We can replay one chat, one turn, one person, one time.</td>
+                  </tr>
+                  <tr>
+                    <td>Input, retrieved context, output</td>
+                    <td>We can see what the user said, what RAG fetched, what we replied.</td>
+                  </tr>
+                  <tr>
+                    <td>Operational telemetry</td>
+                    <td>Latency, cost, and other live numbers.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="zap-off" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Non blocking</p>
+                <p class="concept-card__desc">Logging must not increase latency.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="database" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Durable and queryable</p>
+                <p class="concept-card__desc">The log stays. We can search it later.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="eye-off" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">PII</p>
+                <p class="concept-card__desc">Do not store PII. Blur it or remove it, like in LangSmith.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1026" data-section="1026" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1026</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="signal" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Captured vs Computed</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>There are two types of signals. Captured and computed. Captured means the user gives a thumbs up or thumbs down. We do not have to calculate it. Other captured examples are latency, and cost per convo. Computed means we need to figure it out. Is the answer faithful or not. Hallucination. Correctness. All of these need to be calculated. The table below is that split.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Captured</th>
+                    <th scope="col">Computed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>We do not calculate it. It arrives as a number or a click.</td>
+                    <td>We have to figure it out with an evaluator.</td>
+                  </tr>
+                  <tr>
+                    <td>Thumbs up. Thumbs down. Latency. Cost per convo.</td>
+                    <td>Faithfulness. Hallucination. Correctness.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1027" data-section="1027" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1027</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="bell" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Dashboard and Alerting</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>For the captured signals we make a dashboard on the basis of time. Like, in 1 hour, what is the latency. Example. The graph of latency increased when the traffic increased. We do not invent numbers for that graph. After the dashboard we make alerting. We do not look at the dashboard every time. If the threshold increases, it alerts the mail, and so on. The steps below are that path.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Captured path</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="layout-dashboard" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Dashboard</span>
+                  <span class="workflow__step-desc">In 1 hour, what was the latency. Watch traffic vs time.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="mail-warning" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Alert</span>
+                  <span class="workflow__step-desc">If the threshold rises, send mail. We do not stare at the chart all day.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1028" data-section="1028" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1028</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="dices" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Sample Then Judge</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Now the computed part. Example. Check hallucination in production. The pipeline is logging, then an evaluator. Reference based and reference free. That is, we use LLM as a judge. Can we use LLM as a judge for the whole 50k convos? No. It will be way too costly. That is why we do sampling. We select random 1000 convos. Then we use LLM as a judge. Then we evaluate, send to the dashboard, then alert. Is randomly selecting the best strategy? We stop on that question here. The steps below are that computed path.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Computed path</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="scroll-text" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Logging</span>
+                  <span class="workflow__step-desc">50k convos in prod. Too many to judge all.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="dices" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Sample</span>
+                  <span class="workflow__step-desc">Pick random 1000 convos. Not the full 50k.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="bot" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">LLM as a judge</span>
+                  <span class="workflow__step-desc">Reference based or reference free. Score hallucination and more.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="bell" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Dashboard then alert</span>
+                  <span class="workflow__step-desc">Show the score. Mail if it crosses the threshold.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1029" data-section="1029" data-chapter="day-75">
+        <span class="lesson-card__marker" aria-hidden="true">1029</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-checks" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Day 75 takeaways</h2>
+          </header>
+          <div class="lesson-card__body">
+            <aside class="summary-callout">
+              <h3>Day 75 takeaways</h3>
+              <ul>
+                <li>Offline evals run after the software is made and before deploy. Golden set. Answer key. CI CD gate. If the score is more than 95 percent, deploy. Else keep the old version.</li>
+                <li>Three offline tests. Pre release. Version testing across Claude, OpenAI, Gemini. Regression testing when one fix breaks another thing.</li>
+                <li>Offline misses unanticipated prompts, like half English and half Nepali, systemic load like 10k users at once, and drift when docs and prices change but old tests still pass.</li>
+                <li>Online evals run in live prod with no golden key. Offline checks correctness. Online checks if prod is acting normal right now. They are not rivals.</li>
+                <li>Logging is first. Non blocking. Durable. Queryable. Blur or remove PII. Captured signals go to a dashboard and mail alerts. Computed signals, like hallucination, use a sample of 1000 from 50k, then LLM as a judge. Random sample is a start. Is it the best strategy? We leave that open.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </article>
