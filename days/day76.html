@@ -1,0 +1,625 @@
+      <div class="chapter-divider reveal" id="chapter-day-76" data-chapter="day-76">
+        <span class="chapter-divider__pill">Day 76</span>
+        <h2 class="chapter-divider__title">LLM Model Evals and Capabilities</h2>
+        <p class="chapter-divider__note">Model evals measure what a model can do under a fixed test. An AI engineer uses them to pick a model, and first we name the eight core capabilities.</p>
+      </div>
+
+      <article class="lesson-card reveal" id="section-1030" data-section="1030" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1030</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-ordered" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What We Will Learn</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Today we learn about model evals. Why an AI engineer needs them. What they are. The four steps. Two kinds of tests, benchmark and your own set. Before we read the benchmarks, we name the core capabilities of an LLM. The steps below are that plan.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Today</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="user-cog" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Why for AI engineers</span>
+                  <span class="workflow__step-desc">Pick a model. Track old vs new. Safety. Open source vs API.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="clipboard-list" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Four steps</span>
+                  <span class="workflow__step-desc">Decide what to measure. Get a test. Run a fixed protocol. Score.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="columns-2" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Two tests</span>
+                  <span class="workflow__step-desc">A shared benchmark, or your own evals set for your task.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="layers" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Eight capabilities</span>
+                  <span class="workflow__step-desc">Knowledge, coding, math, long context, vision, tools, safety, instructions.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1031" data-section="1031" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1031</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="user-cog" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Why AI Engineers Need Model Evals</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Model evals help us find the capabilities of the models. They are very important for the ML engineer who is making the LLM. So why does an AI engineer need them too? Because we do not ship a random model. We pick one for a real app. The cards below are that split.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="cpu" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">ML engineer</p>
+                <p class="concept-card__desc">Builds the LLM. Model evals show if that model is strong.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="app-window" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">AI engineer</p>
+                <p class="concept-card__desc">Puts the LLM in an app. Model evals show which model to pick.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1032" data-section="1032" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1032</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="git-compare" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">We Cannot Pick Any LLM</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Say we make a RAG application. Which LLM do we use there? We cannot say just use any. We cannot say both are the same. The main reason for model evals is this. We can compare models and choose which one to use based on the requirement. The steps below are that choice.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Pick for the app</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="boxes" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">The app</span>
+                  <span class="workflow__step-desc">We are building RAG. The LLM is one part of it.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="git-compare" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Compare</span>
+                  <span class="workflow__step-desc">Model evals show how the candidates differ.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="check" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Choose</span>
+                  <span class="workflow__step-desc">Pick the one that matches the requirement.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1033" data-section="1033" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1033</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-checks" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What Else They Help Us Decide</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Model evals also let us track if our previous model is better than the new one. They help us decide if the model we use is safe or not, like jailbreak or hallucinate. They help us decide if we use an open source LLM or an API based LLM. The cards below are those three.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="history" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Old vs new</p>
+                <p class="concept-card__desc">Track if the previous model is better than the new one.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="shield" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Safe or not</p>
+                <p class="concept-card__desc">Jailbreak. Hallucinate. Is this model safe to use?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="cloud" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Open source or API</p>
+                <p class="concept-card__desc">The scores help us pick an open source LLM or an API based LLM.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1034" data-section="1034" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1034</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="eye-off" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Without Model Evals We Are Blind</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Without model evals we are blind. That is why model evals are important for an AI engineer. We would pick a model by guess. We would not know if the new one is better. We would not know if it is safe. The cards below are that cost.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="dices" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Guess the model</p>
+                <p class="concept-card__desc">Any LLM looks the same until we measure it.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="eye" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">With evals</p>
+                <p class="concept-card__desc">We can see capabilities, change, and safety.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1035" data-section="1035" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1035</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="clipboard-list" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What Model Evals Are</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Model evals are the systematic process to measure a model's capabilities, behavior, reliability, and operational characteristics under controlled conditions. We do not vibe test. We measure under a fixed setup. The cards below are those four things we measure.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="sparkles" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Capabilities</p>
+                <p class="concept-card__desc">What the model can do. Reasoning. Coding. Math.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="activity" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Behavior</p>
+                <p class="concept-card__desc">How it acts on the test. What it does and does not do.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="badge-check" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Reliability</p>
+                <p class="concept-card__desc">Does it hold up under the same controlled conditions?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="gauge" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Operational characteristics</p>
+                <p class="concept-card__desc">The operating traits of the model under the test.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1036" data-section="1036" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1036</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-ordered" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Four Steps</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Model evals follow four steps. Decide what to measure, like reasoning, coding, safety, or instruction following. Get a test for it. Run the model under a fixed protocol. Score and interpret. The steps below are that loop.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Model evals loop</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="target" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Decide what to measure</span>
+                  <span class="workflow__step-desc">Reasoning. Coding. Safety. Instruction following.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="file-search" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Get a test</span>
+                  <span class="workflow__step-desc">A benchmark, or your own evals set.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="play" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Run a fixed protocol</span>
+                  <span class="workflow__step-desc">Same setup every time, so the score can be compared.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="sigma" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Score and interpret</span>
+                  <span class="workflow__step-desc">Read the number. Decide what it means for the app.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1037" data-section="1037" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1037</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="columns-2" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Two Types of Tests</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>For the second step, get a test, there are two types. A benchmark test is the same for the models. It is a standardized test for a specific skill, like a math test or a reasoning test. Your own evals set is a custom test. The table below is that pair.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Benchmark test</th>
+                    <th scope="col">Your own evals set</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>What it is</td>
+                    <td>A standardized test. Same for the models.</td>
+                    <td>A custom test you make.</td>
+                  </tr>
+                  <tr>
+                    <td>What it checks</td>
+                    <td>A specific skill. Math. Reasoning. And more.</td>
+                    <td>The skill your own task needs.</td>
+                  </tr>
+                  <tr>
+                    <td>Who it is for</td>
+                    <td>Compare models on a shared bar.</td>
+                    <td>Choose the model required for your task.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1038" data-section="1038" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1038</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="folder-plus" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Why Your Own Evals Set</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Why do we need our own evals set when we already have benchmark tests? Because we want to know which model is required for our specific task. A math benchmark does not tell you if the model is right for your RAG app. Today we learn about the benchmark path. Before that, we need the capabilities those tests measure. The cards below are that why.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="book-check" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Benchmark</p>
+                <p class="concept-card__desc">A shared bar. Math. Reasoning. Same test for every model.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="folder-plus" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Your own set</p>
+                <p class="concept-card__desc">Built for your task, so you pick the model that task needs.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1039" data-section="1039" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1039</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="layers" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Core Capabilities of an LLM</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>LLMs are general purpose. We can do text generation, summarization, and more. We need to know what core capabilities the LLM has. There are eight. The cards below are those eight. The next lessons open each one.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="brain" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">1. Knowledge and reasoning</p>
+                <p class="concept-card__desc">How much it knows, and if it can connect the dots.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="code" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">2. Coding and complex engineering</p>
+                <p class="concept-card__desc">Write, edit, test, fix, and run commands.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="calculator" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">3. Mathematics</p>
+                <p class="concept-card__desc">Accurate symbolic and numeric reasoning.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="scroll-text" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">4. Long context</p>
+                <p class="concept-card__desc">How much it can read, and if it uses that info.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="image" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">5. Vision and multimodal</p>
+                <p class="concept-card__desc">Graphics, audio, video, and more.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="bot" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">6. Agentic and tool use</p>
+                <p class="concept-card__desc">APIs, MCP, browser, desktop, and other tools.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="shield" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">7. Safety and alignment</p>
+                <p class="concept-card__desc">Safe, truthful, and cybersecurity related skill.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="list" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">8. Instruction following</p>
+                <p class="concept-card__desc">Follow the ask. Clarify if the query is not clear.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1040" data-section="1040" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1040</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="brain" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Knowledge and Reasoning</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>This domain is how much knowledge an LLM has, and if it can connect the dots of that knowledge. How much does it know of physics, biology, chemistry, and more? And can it connect those dots, and can it do it fast? Frontier labs care about this a lot. This is how they know which LLM is intelligent. The cards below are those two parts.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="book-open" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Knowledge</p>
+                <p class="concept-card__desc">Physics. Biology. Chemistry. And other subjects.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="share-2" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Connect the dots</p>
+                <p class="concept-card__desc">Link those facts. Do it fast. That is reasoning.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1041" data-section="1041" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1041</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="code" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Coding and Complex Engineering</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Can it write the code or not? This is most important in economic terms. Cursor's value grew as coding models got better. We ask if the model can write code that works. If it can edit the code. If it can generate the test cases. If it can fix the bug. If it can run commands, like a package install. The steps below are those skills.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Coding skills</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="file-code" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Write</span>
+                  <span class="workflow__step-desc">Write code that works.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="pencil" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Edit</span>
+                  <span class="workflow__step-desc">Change existing code, not only start from blank.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="list-checks" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Test cases</span>
+                  <span class="workflow__step-desc">Generate tests for the code.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="bug" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Fix bugs</span>
+                  <span class="workflow__step-desc">Find the issue and repair it.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="terminal" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Run commands</span>
+                  <span class="workflow__step-desc">Package install and other shell work.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1042" data-section="1042" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1042</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="calculator" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Mathematics</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Can the model calculate with accurate symbolic or numeric reasoning? Can it solve grade level, graduate level, and research level math? This is needed for data analysis, scientific computing, and more. The cards below are those levels.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="school" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Grade level</p>
+                <p class="concept-card__desc">School math. Numbers and symbols that must be exact.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="graduation-cap" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Graduate level</p>
+                <p class="concept-card__desc">Harder math after school.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="microscope" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Research level</p>
+                <p class="concept-card__desc">The top bar. Needed in data analysis and scientific computing.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1043" data-section="1043" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1043</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="scroll-text" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Long Context</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Long context is how much info the LLM can take. Can it take all the info from the context or not? Can it extract the info from the context or not? Can it maintain a long codebase context or not? As the chat grows, the LLM gets bad at long context. The cards below are those checks.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="file-stack" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">How much it can take</p>
+                <p class="concept-card__desc">Can it hold all the info in the context?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="search" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Extract</p>
+                <p class="concept-card__desc">Can it pull the right info out of that context?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="folder-code" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Long codebase</p>
+                <p class="concept-card__desc">Can it keep a large code project in mind?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="trending-down" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Chat gets long</p>
+                <p class="concept-card__desc">As the chat grows, long context quality drops.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1044" data-section="1044" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1044</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="image" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Vision and Multimodal</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Can it understand graphics, audio, video, and more? Not only text. The cards below are those inputs.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="image" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Graphics</p>
+                <p class="concept-card__desc">Charts, pictures, and other visuals.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="headphones" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Audio</p>
+                <p class="concept-card__desc">Can it understand sound?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="video" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Video</p>
+                <p class="concept-card__desc">Can it understand video?</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1045" data-section="1045" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1045</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="bot" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Agentic and Tool Use</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Can it use a tool? Call an API. Use MCP. Attach different tools, like a web browser. Use the desktop. The cards below are those tools.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="plug" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">API</p>
+                <p class="concept-card__desc">Call an API as a tool.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="blocks" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">MCP</p>
+                <p class="concept-card__desc">Attach tools through MCP.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="globe" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Web browser</p>
+                <p class="concept-card__desc">Use a browser as a tool.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="monitor" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Desktop</p>
+                <p class="concept-card__desc">Use the desktop as a tool.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1046" data-section="1046" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1046</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="shield" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Safety and Alignment</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Is it safe? Is it truthful? We also measure cybersecurity related skill, like if the LLM can do reverse engineering, and if the model can find the issues. The cards below are those checks.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="shield-check" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Safe</p>
+                <p class="concept-card__desc">Is the model safe to use?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="badge-check" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Truthful</p>
+                <p class="concept-card__desc">Does it stay with the truth?</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="scan-search" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Cybersecurity related skill</p>
+                <p class="concept-card__desc">Reverse engineering. Finding issues. We measure if that skill is there.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1047" data-section="1047" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1047</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Instruction Following</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Is the model following the instruction or not? Like give bullet points. If the query is not clear, is the model asking a clarification question or not? The cards below are those two.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="list" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Follow the ask</p>
+                <p class="concept-card__desc">If you ask for bullet points, it gives bullet points.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="message-circle-question" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Clarify</p>
+                <p class="concept-card__desc">If the query is not clear, it asks a clarification question.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1048" data-section="1048" data-chapter="day-76">
+        <span class="lesson-card__marker" aria-hidden="true">1048</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-checks" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Day 76 takeaways</h2>
+          </header>
+          <div class="lesson-card__body">
+            <aside class="summary-callout">
+              <h3>Day 76 takeaways</h3>
+              <ul>
+                <li>ML engineers use model evals to build the LLM. AI engineers use them to pick a model for the app. Without model evals we are blind.</li>
+                <li>We compare models for a RAG app. We track old vs new. We check jailbreak and hallucination. We decide open source or API based.</li>
+                <li>Model evals measure capabilities, behavior, reliability, and operational characteristics under controlled conditions.</li>
+                <li>Four steps. Decide what to measure. Get a test. Run a fixed protocol. Score and interpret. The test is a benchmark or your own evals set for your task.</li>
+                <li>Eight capabilities. Knowledge and reasoning. Coding and complex engineering. Mathematics. Long context. Vision and multimodal. Agentic and tool use. Safety and alignment. Instruction following.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </article>

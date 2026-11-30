@@ -86,6 +86,7 @@
   --chapter-day-73: #155e75;
   --chapter-day-74: #5b21b6;
   --chapter-day-75: #ca8a04;
+  --chapter-day-76: #0f766e;
   --chapter-numpy: #ea580c;
   --chapter-pandas: #16a34a;
   --chapter-adk: #1a73e8;
@@ -627,6 +628,9 @@ a:hover {
 .toc-chapter[data-chapter="day-75"] .toc-chapter__toggle {
   border-left: 3px solid var(--chapter-day-75);
 }
+.toc-chapter[data-chapter="day-76"] .toc-chapter__toggle {
+  border-left: 3px solid var(--chapter-day-76);
+}
 
 
 .toc-chapter[data-chapter="numpy"] .toc-chapter__toggle {
@@ -928,6 +932,9 @@ a:hover {
 }
 .toc-chapter[data-chapter="day-75"] .toc-chapter__pill {
   background: var(--chapter-day-75);
+}
+.toc-chapter[data-chapter="day-76"] .toc-chapter__pill {
+  background: var(--chapter-day-76);
 }
 
 
@@ -1280,6 +1287,9 @@ a:hover {
 }
 .toc-chapter[data-chapter="day-75"] .toc-link.is-active {
   border-color: var(--chapter-day-75);
+}
+.toc-chapter[data-chapter="day-76"] .toc-link.is-active {
+  border-color: var(--chapter-day-76);
 }
 
 
@@ -2416,6 +2426,9 @@ html.is-ready .hero__stats { transition-delay: 0.36s; }
 .chapter-divider[data-chapter="day-75"] {
   border-left: 5px solid var(--chapter-day-75);
 }
+.chapter-divider[data-chapter="day-76"] {
+  border-left: 5px solid var(--chapter-day-76);
+}
 
 
 .chapter-divider[data-chapter="numpy"] {
@@ -2719,6 +2732,9 @@ html.is-ready .hero__stats { transition-delay: 0.36s; }
 }
 .chapter-divider[data-chapter="day-75"] .chapter-divider__pill {
   background: var(--chapter-day-75);
+}
+.chapter-divider[data-chapter="day-76"] .chapter-divider__pill {
+  background: var(--chapter-day-76);
 }
 
 
@@ -3267,6 +3283,9 @@ pre.code-output code {
 .lesson-card[data-chapter="day-75"] {
   border-left: 5px solid var(--chapter-day-75);
 }
+.lesson-card[data-chapter="day-76"] {
+  border-left: 5px solid var(--chapter-day-76);
+}
 
 
 .lesson-card[data-chapter="numpy"] {
@@ -3579,6 +3598,9 @@ pre.code-output code {
 }
 .lesson-card[data-chapter="day-75"] .lesson-card__marker {
   background: var(--chapter-day-75);
+}
+.lesson-card[data-chapter="day-76"] .lesson-card__marker {
+  background: var(--chapter-day-76);
 }
 
 
@@ -3991,6 +4013,10 @@ pre.code-output code {
 .lesson-card[data-chapter="day-75"] .lesson-card__icon {
   color: var(--chapter-day-75);
   background: rgba(202, 138, 4, 0.15);
+}
+.lesson-card[data-chapter="day-76"] .lesson-card__icon {
+  color: var(--chapter-day-76);
+  background: rgba(15, 118, 110, 0.15);
 }
 
 
