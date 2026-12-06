@@ -1,5 +1,5 @@
 ---
-description: Enforce the day file pattern for new numbered 100 day lessons (Day 77 onward after ADK).
+description: Enforce the day file pattern for new numbered 100 day lessons (Day 78 onward after ADK).
 globs: ["days/*.html", "index.html"]
 alwaysApply: true
 ---
@@ -8,11 +8,11 @@ alwaysApply: true
 
 Every new **numbered** day of the 100 day series must follow this pattern.
 
-**Next day is Day 77.** Continue Day 76, then Day 77, Day 78, … Day 100. Files:
+**Next day is Day 78.** Continue Day 77, then Day 78, Day 79, … Day 100. Files:
 
 ```
-days/day77.html
 days/day78.html
+days/day79.html
 ...
 days/day100.html
 ```
@@ -67,34 +67,35 @@ Place each new numbered day **after ADK**, at the end of the include list:
 <div data-include='days/day75.html'></div>
 <div data-include='days/day76.html'></div>
 <div data-include='days/day77.html'></div>
+<div data-include='days/day78.html'></div>
 ```
 
-Sidebar TOC: new Day N block after the previous numbered day (Day 76, then 77, …), **after** the ADK block. Hero and footer become "Day N of 100 published".
+Sidebar TOC: new Day N block after the previous numbered day (Day 77, then 78, …), **after** the ADK block. Hero and footer become "Day N of 100 published".
 
-Day 77 lesson numbers start at Day 76's last lesson plus 1. **Do not shift ADK.** See `lesson-numbering.mdc`.
+Day 78 lesson numbers start at Day 77's last lesson plus 1. **Do not shift ADK.** See `lesson-numbering.mdc`.
 
 ## 1. Create the day file
 
 The file contains **only** the chapter-divider and lesson-card blocks.
 
 ```html
-      <div class="chapter-divider reveal" id="chapter-day-77" data-chapter="day-77">
-        <span class="chapter-divider__pill">Day 77</span>
+      <div class="chapter-divider reveal" id="chapter-day-78" data-chapter="day-78">
+        <span class="chapter-divider__pill">Day 78</span>
         <h2 class="chapter-divider__title">Your Day Title Here</h2>
         <p class="chapter-divider__note">Short description of the day.</p>
       </div>
 
-      <article class="lesson-card reveal" id="section-N" data-section="N" data-chapter="day-77">
+      <article class="lesson-card reveal" id="section-N" data-section="N" data-chapter="day-78">
         ...
       </article>
 ```
 
 ## 2. Add the placeholder in index.html
 
-Inside `<main>`, add exactly one include after the previous numbered day (after ADK and Day 76):
+Inside `<main>`, add exactly one include after the previous numbered day (after ADK and Day 77):
 
 ```html
-      <div data-include='days/day77.html'></div>
+      <div data-include='days/day78.html'></div>
 ```
 
 **Never add new day content inline in index.html.**
@@ -107,8 +108,8 @@ Inside `<main>`, add exactly one include after the previous numbered day (after 
 ## 4. What still goes in styles.css
 
 ```css
-.chapter-divider[data-chapter="day-77"] { border-left-color: var(--chapter-day-77); }
-.lesson-card[data-chapter="day-77"] { border-top-color: var(--chapter-day-77); }
+.chapter-divider[data-chapter="day-78"] { border-left-color: var(--chapter-day-78); }
+.lesson-card[data-chapter="day-78"] { border-top-color: var(--chapter-day-78); }
 ```
 
 After any `styles.css` change, run `embed-css.sh`.

@@ -1,0 +1,674 @@
+      <div class="chapter-divider reveal" id="chapter-day-77" data-chapter="day-77">
+        <span class="chapter-divider__pill">Day 77</span>
+        <h2 class="chapter-divider__title">LLM Benchmarking</h2>
+        <p class="chapter-divider__note">A benchmark is a standardized test of model capability. We learn its four parts, the evals harness, and why scores can mislead.</p>
+      </div>
+
+      <article class="lesson-card reveal" id="section-1049" data-section="1049" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1049</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-ordered" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What We Will Learn</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Today we learn LLM benchmarking. A benchmark is a standardized test of model capability. It has four parts. We walk the test loop, then the LLM Evaluation Harness. We end with why scores can mislead: contamination, saturation, configuration gaming, and average scores. The steps below are that plan.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Today</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="layers" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Four parts</span>
+                  <span class="workflow__step-desc">Dataset. Run configuration. Scoring method. Aggregation.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="repeat" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">The test loop</span>
+                  <span class="workflow__step-desc">Load, prompt, call, extract, grade. Then a headline number.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="clipboard-list" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Evals harness</span>
+                  <span class="workflow__step-desc">The person who runs the exam. We do not build the loop by hand.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="alert-triangle" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Scores can mislead</span>
+                  <span class="workflow__step-desc">Contamination. Saturation. Gaming. Hidden subject scores.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1050" data-section="1050" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1050</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="book-check" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">What a Benchmark Is</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>A benchmark is a standardized test to test model capability. We will take GSM8K as our example. The full form is Grade School Mathematics. The 8k means it has 8k rows. MMLU has its own dataset too. The cards below are that name.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="calculator" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">GSM8K</p>
+                <p class="concept-card__desc">Grade School Mathematics. 8k means 8k rows of math questions.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="library" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">MMLU</p>
+                <p class="concept-card__desc">It has its own dataset. Same idea. A shared test with its own questions.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1051" data-section="1051" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1051</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="layers" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Four Parts of a Benchmark</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>A benchmark has four things. A dataset and task. A run configuration. A scoring method. Aggregation. The cards below are those four.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="database" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">1. Dataset and task</p>
+                <p class="concept-card__desc">Questions and answers. GSM8K has math questions.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="sliders-horizontal" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">2. Run configuration</p>
+                <p class="concept-card__desc">The guideline. Every model we test should use that same setting.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="scan-search" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">3. Scoring method</p>
+                <p class="concept-card__desc">Extract the answer, or compare it with LLM as a judge.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="sigma" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">4. Aggregation</p>
+                <p class="concept-card__desc">Turn many 1s and 0s into one headline number.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1052" data-section="1052" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1052</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="database" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Dataset and Task</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>The benchmark has a dataset. That dataset is question and answer. In GSM8K the task is math questions. The cards below are that pair.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="help-circle" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Question</p>
+                <p class="concept-card__desc">The item we send to the model. A grade school math word problem.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="key-round" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Answer</p>
+                <p class="concept-card__desc">The key we grade against. For GSM8K that key is a number.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1053" data-section="1053" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1053</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="sliders-horizontal" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Run Configuration</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Each benchmark has a guideline. Each model we test should have that specific setting. The run configuration has four parts. Prompt. Decoding and sampling. Scoring strategy. Tools on or off. The cards below are those four.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="message-square" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Prompt</p>
+                <p class="concept-card__desc">0 shot or few shot. Chain of thought or a direct answer.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="thermometer" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Decoding</p>
+                <p class="concept-card__desc">Temperature. Max token. The sampling setup.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="dices" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Scoring strategy</p>
+                <p class="concept-card__desc">Pass at 1. Pass at k. Majority at k.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="wrench" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Tools on or off</p>
+                <p class="concept-card__desc">Is the model allowed to use a tool or not?</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1054" data-section="1054" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1054</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="message-square" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Prompt Setup</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>The system prompt matters here. We decide if the setup is 0 shot or few shot. 0 shot means no example. Few shot means we give examples. GSM8K uses few shot. We also decide chain of thought or a direct answer. Chain of thought means solve one step at a time. The cards below are those choices.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="circle" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">0 shot</p>
+                <p class="concept-card__desc">No example in the prompt. Just the question.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="list" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Few shot</p>
+                <p class="concept-card__desc">Examples in the prompt. GSM8K uses few shot.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="route" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Chain of thought</p>
+                <p class="concept-card__desc">Solve one step at a time, then give the answer.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="arrow-right" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Direct answer</p>
+                <p class="concept-card__desc">Ask for the answer with no step by step.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1055" data-section="1055" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1055</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="dices" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Pass at 1, Pass at k, Majority at k</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Scoring strategy is how many times we ask the same question. Pass at 1 means we ask once. The answer is correct or it is not. Pass at k means we ask the same question k times. If even 1 time is answered correct, it is correct. Say k is 5. Majority at k, written maj at 8 when k is 8, means we ask k times and take the answer that shows up more than the others. The table below is that set.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Pass at 1</th>
+                    <th scope="col">Pass at k</th>
+                    <th scope="col">Majority at k</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>How many asks</td>
+                    <td>One time.</td>
+                    <td>k times. Example: 5.</td>
+                    <td>k times. Example: maj at 8.</td>
+                  </tr>
+                  <tr>
+                    <td>When it counts as correct</td>
+                    <td>That one answer is right.</td>
+                    <td>If even 1 of the k answers is right.</td>
+                    <td>The answer that shows up more than the others.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1056" data-section="1056" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1056</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="wrench" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Tools On or Off</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Is the model allowed to use a tool or not? That is part of the run configuration. In SWE bench we give tool access for GitHub. The cards below are that switch.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="unplug" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Tools off</p>
+                <p class="concept-card__desc">The model answers from its own output only.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="git-branch" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Tools on</p>
+                <p class="concept-card__desc">SWE bench gives GitHub tool access. The model can use that tool.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1057" data-section="1057" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1057</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="scan-search" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Scoring Method</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>The LLM can answer in any format. The output can be a number, text, or code. Extraction pulls the answer out, like 72 from a long reply. Comparison is for when the output cannot be as simple as 72. There we use LLM as a judge. The table below is that pair.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Extraction</th>
+                    <th scope="col">Comparison</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>What the output looks like</td>
+                    <td>A number like 72. Or text. Or code.</td>
+                    <td>Not as simple as 72.</td>
+                  </tr>
+                  <tr>
+                    <td>How we grade</td>
+                    <td>Pull the final answer out of the reply.</td>
+                    <td>LLM as a judge compares the reply.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1058" data-section="1058" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1058</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="sigma" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Aggregation</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Each item is 1 or 0. The answer is correct or it is not. Then we add them up. Say 920 of 1000 answers were right. That is 92 percent on GSM8K. That 92 percent is the headline number. The cards below are that add up.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="binary" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Per item</p>
+                <p class="concept-card__desc">1 if correct. 0 if not.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="sigma" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Add them up</p>
+                <p class="concept-card__desc">920 of 1000 were right.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="badge-percent" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Headline</p>
+                <p class="concept-card__desc">92 percent on GSM8K.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1059" data-section="1059" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1059</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="file-text" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Benchmarks Come From Papers</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Most of the benchmarks we will find in a research paper. GSM8K is a research paper. MMLU is a research paper. SWE bench is a research paper. Each field researcher brings their own benchmark. The cards below are those three.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="calculator" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">GSM8K</p>
+                <p class="concept-card__desc">A paper. Grade school math.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="library" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">MMLU</p>
+                <p class="concept-card__desc">A paper. Many subjects.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="code" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">SWE bench</p>
+                <p class="concept-card__desc">A paper. Coding with GitHub tool access.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1060" data-section="1060" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1060</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="repeat" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">How to Test the Model</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Say we are a frontier lab like OpenAI. We have to test the benchmark on our LLM. We load each item in a loop. We build the prompt with a chat template and inject the prompt. We call the model with the configured temperature and max token. We capture the raw output. We extract the answer, like only 72. We grade it against the key. That is 1 or 0. We store the per item result. After the loop we aggregate and headline the number. The steps below are that loop.</p>
+            <div class="workflow" aria-hidden="true">
+              <p class="workflow__title">Inside the loop</p>
+              <ol class="workflow__steps">
+                <li class="workflow__step">
+                  <i data-lucide="download" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Load the item</span>
+                  <span class="workflow__step-desc">Take the question from the benchmark.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="message-square" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Build the prompt</span>
+                  <span class="workflow__step-desc">Chat template. Inject the prompt.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="play" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Call the model</span>
+                  <span class="workflow__step-desc">Temperature. Max token. The configured setup.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="scroll-text" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Capture raw output</span>
+                  <span class="workflow__step-desc">Keep the full reply.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="scan-search" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Extract</span>
+                  <span class="workflow__step-desc">Only 72, if that is the answer in the table.</span>
+                </li>
+                <li class="workflow__step">
+                  <i data-lucide="check" class="workflow__step-icon" aria-hidden="true"></i>
+                  <span class="workflow__step-label">Grade</span>
+                  <span class="workflow__step-desc">Compare against the key. Store 1 or 0.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1061" data-section="1061" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1061</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="alert-triangle" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">The Loop Looks Simple. It Is Hard.</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>This looks simple. Just use a loop. But as we try to build it we find it is hard. We need retry code. We need rate limit handling. We need to send questions in batches. We need to score the answer using the benchmark's exact method. We need to extract the final answer correctly. The cards below are why a hand built loop breaks.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="rotate-cw" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Retry</p>
+                <p class="concept-card__desc">Calls fail. We have to try again.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="timer" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Rate limits</p>
+                <p class="concept-card__desc">The API will not take every call at once.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="layers" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Batches</p>
+                <p class="concept-card__desc">Send questions in batches, not one lonely call.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="target" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Exact extract</p>
+                <p class="concept-card__desc">Score with the benchmark method. Pull the final answer correctly.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1062" data-section="1062" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1062</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="clipboard-list" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">LLM Evaluation Harness</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>So we use a library. The evals harness. The name is LLM Evaluation Harness. The benchmark is the exam paper. The evals harness is the person conducting the exam. It will do the rest. We do not have to build retry, batches, and extract by hand. The cards below are that pair.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="file-text" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Benchmark</p>
+                <p class="concept-card__desc">The exam paper. GSM8K. MMLU. SWE bench.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="user-check" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">LLM Evaluation Harness</p>
+                <p class="concept-card__desc">The person conducting the exam. It runs the loop for us.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1063" data-section="1063" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1063</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="users" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Who Should Do the Evaluation</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>A valid question is who should do the evaluation. There are three. Frontier labs like OpenAI, Google, Microsoft, Meta. Third party evaluators like LM Arena. Evaluation is their product. They evaluate the model. They also report cost. AI engineer teams, for their specific task, which LLM to use. The cards below are those three.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="building-2" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Frontier labs</p>
+                <p class="concept-card__desc">OpenAI. Google. Microsoft. Meta. They test their own LLM.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="scale" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Third party</p>
+                <p class="concept-card__desc">LM Arena. Evaluation is their product. They also say cost.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="users" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">AI engineer teams</p>
+                <p class="concept-card__desc">For their specific task, which LLM to use.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1064" data-section="1064" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1064</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="alert-triangle" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Why Benchmarks Can Mislead</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Benchmarks can be misleading as well. We have to be careful. Four problems show up. Contamination. Saturation. Configuration gaming. Aggregation that hides the subject. The cards below are those four. The next lessons open each one.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="droplets" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Contamination</p>
+                <p class="concept-card__desc">Public test items leak into training.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="gauge" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Saturation</p>
+                <p class="concept-card__desc">Old benchmarks hit a ceiling. They have a life cycle.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="swords" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Configuration gaming</p>
+                <p class="concept-card__desc">One model gets a friendly setup. The other gets default.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="sigma" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Aggregation</p>
+                <p class="concept-card__desc">One average hides the weak subjects.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1065" data-section="1065" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1065</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="droplets" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Benchmark Contamination</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>Benchmarks are public. OpenAI can use the data from GSM8K to train their model. The model then looks strong on a test it has already seen. So we can use a private benchmark, or a dynamic benchmark that changes on a daily basis. The cards below are that leak and the fix.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="globe" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Public leak</p>
+                <p class="concept-card__desc">GSM8K is public. Training can include those questions.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="lock" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Private</p>
+                <p class="concept-card__desc">Keep the test set off the public web.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="refresh-cw" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Dynamic</p>
+                <p class="concept-card__desc">Change the items on a daily basis, so old copies do not help.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1066" data-section="1066" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1066</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="gauge" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Benchmark Saturation</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>We do not use the old benchmark. Most benchmarks have a life cycle. When models already score near the top, the test is saturated. It no longer tells us who is better. The cards below are that life cycle.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="flag" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Fresh test</p>
+                <p class="concept-card__desc">Models still miss items. The score can move.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="gauge" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Saturated</p>
+                <p class="concept-card__desc">Scores sit near the top. The old test stops ranking models.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="archive" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">Do not use the old one</p>
+                <p class="concept-card__desc">Pick a newer benchmark when the old one is used up.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1067" data-section="1067" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1067</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="swords" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Configuration Gaming</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>When a frontier lab tests the benchmark, they can give a favorable setting to their model. They test the other model with the default setting. The score then looks like a fair fight. It is not. The table below is that mismatch.</p>
+            <div class="comparison-table-wrap tts-skip" aria-hidden="true">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Their model</th>
+                    <th scope="col">The other model</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Setting</td>
+                    <td>Favorable. Prompt, temperature, shots chosen to help.</td>
+                    <td>Default. No extra care.</td>
+                  </tr>
+                  <tr>
+                    <td>What the score means</td>
+                    <td>Looks strong.</td>
+                    <td>Looks weaker, even if the model is close.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1068" data-section="1068" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1068</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="sigma" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Aggregation Can Hide the Subject</h2>
+          </header>
+          <div class="lesson-card__body">
+            <p>MMLU has 57 subject questions. The frontier lab does not show the specific subject score. They show the average. A high average can hide a weak subject. The cards below are that hide.</p>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <i data-lucide="library" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">57 subjects</p>
+                <p class="concept-card__desc">MMLU is many tests in one.</p>
+              </article>
+              <article class="concept-card">
+                <i data-lucide="sigma" class="concept-card__icon" aria-hidden="true"></i>
+                <p class="concept-card__name">The average</p>
+                <p class="concept-card__desc">One number. Easy to publish. Easy to hide a weak subject.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card reveal" id="section-1069" data-section="1069" data-chapter="day-77">
+        <span class="lesson-card__marker" aria-hidden="true">1069</span>
+        <div class="lesson-card__inner">
+          <header class="lesson-card__header">
+            <i data-lucide="list-checks" class="lesson-card__icon" aria-hidden="true"></i>
+            <h2 class="lesson-card__title">Day 77 takeaways</h2>
+          </header>
+          <div class="lesson-card__body">
+            <aside class="summary-callout">
+              <h3>Day 77 takeaways</h3>
+              <ul>
+                <li>A benchmark is a standardized test of model capability. GSM8K is Grade School Mathematics with 8k rows. It has four parts: dataset, run configuration, scoring method, aggregation.</li>
+                <li>Run configuration covers prompt (0 shot or few shot, chain of thought or direct), decoding, pass at 1 or pass at k or majority at k, and tools on or off. SWE bench gives GitHub tool access.</li>
+                <li>Score by extraction or by LLM as a judge. Aggregate 1s and 0s into a headline, like 920 of 1000, which is 92 percent.</li>
+                <li>The test loop is load, prompt, call, capture, extract, grade, store, then aggregate. Building it by hand is hard, so we use LLM Evaluation Harness. The benchmark is the exam paper. The harness is the person who runs the exam.</li>
+                <li>Frontier labs, third party evaluators like LM Arena, and AI engineer teams all run evals. Scores can mislead through contamination, saturation, configuration gaming, and averages that hide subject scores on MMLU's 57 subjects.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </article>
